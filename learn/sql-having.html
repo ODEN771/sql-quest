@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL HAVING: explained with examples | SQL Quest</title>
+<meta name="description" content="WHERE filters rows before grouping. HAVING filters groups after grouping, so it can use aggregates. SELECT … FROM … WHERE … GROUP BY … HAVING ……">
+<link rel="canonical" href="https://mysqltuttor.com/learn/sql-having.html">
+<meta property="og:title" content="SQL HAVING: explained with examples | SQL Quest">
+<meta property="og:description" content="WHERE filters rows before grouping. HAVING filters groups after grouping, so it can use aggregates. SELECT … FROM … WHERE … GROUP BY … HAVING ……">
+<meta property="og:url" content="https://mysqltuttor.com/learn/sql-having.html">
+<meta property="og:image" content="https://mysqltuttor.com/assets/img/og.jpg">
+<meta name="theme-color" content="#08070d">
+<link rel="icon" type="image/png" href="../assets/img/logo-192.png">
+<link rel="apple-touch-icon" href="../assets/img/logo-192.png">
+<script>(function(){var d=document.documentElement;try{var k=localStorage.getItem("sq_skin");d.dataset.skin=/^(ultra|laser|gold)$/.test(k)?k:"ultra"}catch(e){d.dataset.skin="ultra"}})()</script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});
+(function(){var c=null;try{c=localStorage.getItem("sq_consent")}catch(e){}window.SQ_CONSENT=c;window.SQ_GOOGLE_CMP=false;
+if(c==="all")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});
+if(c==="necessary"){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&text=0123456789&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css?v=dd4754f0">
+</head>
+<body class="doc">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.500"/><circle cx="9" cy="12" r="2.500"/><circle cx="17" cy="18" r="2.500"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 16.900l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.500"/><path d="M12 9.800v4.400"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.500" rx="7.500" ry="3"/><path d="M4.500 5.500V12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V5.500M4.500 12v6.500c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V12"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2v.1h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7M10 17h4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m3.500 7.500 8.500-4.500 8.500 4.500v9l-8.500 4.500-8.500-4.500zM3.500 7.500 12 12l8.500-4.500M12 12v9"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9v5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 4.500 4.500 4.500 9a4.500 4.500 0 0 1-9 0c0-1.500.5-2.500 1.500-3.500.5 1.500 1 2.500 2 2.500 0-3 0-5 1-8z"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10.500" rx="5"/><path d="M7 10.500V14M5.250 12.250h3.500M15.500 11h0M18 13.500h0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.500c0 4.300 2.900 7.500 7 9.500 4.100-2 7-5.200 7-9.500V6z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19zM14.500 6.500l3 3"/></symbol>
+</defs></svg>
+<div class="fx" aria-hidden="true"><i></i><i></i></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href=".././" aria-label="SQL Quest home"><img class="logo-mark" src="../assets/img/logo.png" alt="" width="32" height="32"><span>SQL<b>QUEST</b></span></a>
+  <nav class="hdr-nav" aria-label="Main"><a href="../learn/" class="on"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Guides</span></a><a href="../about.html"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg><span>About</span></a></nav>
+  <div class="hud"><div class="hgrp"><div class="mxc"><button type="button" class="ibtn" id="mxBtn" data-mx="toggle" aria-label="Play music" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><i class="eq"><b></b><b></b><b></b></i></button><button type="button" class="ibtn" id="mxNext" data-mx="next" aria-label="Next track" title="Next track"><svg class="pxi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v2h3v2h3v2h2V5h4v14h-4v-6h-2v2h-3v2H7v2H4z"/></svg></button></div></div><div class="hgrp hacct"><a class="btn btn-go btn-sm" href=".././#play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play free</a></div></div>
+</div></header>
+<main>
+<div class="crumb"><a href="./">SQL guides</a> › Lesson 10 of 24</div>
+<h1>SQL HAVING</h1>
+<p class="lead">Filter groups. A short, beginner-friendly guide with examples on a real practice database.</p>
+
+<article>
+
+<p><code>WHERE</code> filters <b>rows before</b> grouping. <code>HAVING</code> filters <b>groups after</b> grouping, so it can use aggregates.</p>
+<pre><code>SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT …</code></pre>
+<p>That is the full order of a SELECT. Worth memorising.</p>
+<h2>Example</h2>
+<pre><code>SELECT city, COUNT(*) AS n FROM customers GROUP BY city HAVING COUNT(*) &gt; 1;</code></pre>
+<p>This query runs on the <a href="./#practice-database">practice database</a>: a small online shop with <code>customers</code>, <code>products</code> and <code>orders</code> tables.</p>
+<h2>Practice challenges</h2>
+<p>In SQL Quest, this lesson comes with 2 hands-on challenges you solve by writing real SQL:</p>
+<ol class="tasks"><li>Show the <code>category</code> of categories that have <b>more than 2</b> products.</li><li>Show the <code>customer_id</code> and total qty of customers who ordered <b>3 or more</b> items in total.</li></ol>
+</article>
+<div class="playcta"><div><b>Try it yourself</b><span>Write the queries and get instant feedback in your browser.</span></div><a class="btn btn-go" href="../#play">Play SQL Quest free</a></div>
+
+<div class="pn"><a href="sql-group-by.html">← SQL GROUP BY</a><a href="sql-null.html">SQL NULL values →</a></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><img class="logo-mark" src="../assets/img/logo.png" alt="" width="32" height="32"><p>© 2026 SQL Quest. Learn SQL by playing.</p></div>
+  <nav><a href="../learn/">SQL guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a><button type="button" class="linkbtn" data-cookies>Cookie settings</button></nav>
+</div></footer>
+<div class="ck" id="ck" role="dialog" aria-label="Cookie settings" hidden>
+<b class="t">Cookies &amp; ads</b>
+<p>We use cookies to show ads that keep SQL Quest free, and your browser's storage to save your progress. You choose: accept all, or keep only what's necessary. <a href="/privacy.html">Privacy policy</a></p>
+<div class="opts" id="ckOpts" hidden>
+<label><input type="checkbox" checked disabled><span><strong>Necessary</strong>Saves your progress, settings and login on this device. Always on.</span></label>
+<label><input type="checkbox" id="ckAds"><span><strong>Advertising</strong>Lets Google show ads based on your interests. Off = ads are not personalised and ad cookies are not used.</span></label>
+</div>
+<div class="ckb"><button class="y" id="ckAll">Accept all</button><button class="n" id="ckNec">Only necessary</button><button class="s" id="ckSet">Settings</button></div>
+</div>
+<script>
+{const ck=document.getElementById("ck");
+ const choose=v=>{try{localStorage.setItem("sq_consent",v)}catch(e){}window.SQ_CONSENT=v;
+   gtag("consent","update",v==="all"?{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"}:{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+   if(v!=="all"){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}
+   ck.hidden=true;document.dispatchEvent(new CustomEvent("sq-consent",{detail:v}))};
+ document.getElementById("ckAll").onclick=()=>choose("all");
+ document.getElementById("ckNec").onclick=()=>choose("necessary");
+ document.getElementById("ckSet").onclick=function(){const o=document.getElementById("ckOpts");if(o.hidden){o.hidden=false;this.textContent="Save choices";document.getElementById("ckAds").checked=window.SQ_CONSENT==="all"}else choose(document.getElementById("ckAds").checked?"all":"necessary")};
+ window.sqCookieSettings=()=>{ck.hidden=false;document.getElementById("ckOpts").hidden=false;document.getElementById("ckSet").textContent="Save choices";document.getElementById("ckAds").checked=window.SQ_CONSENT==="all"};
+ document.addEventListener("click",e=>{if(e.target.closest("[data-cookies]")){e.preventDefault();window.sqCookieSettings()}});
+ if(!window.SQ_CONSENT&&!window.SQ_GOOGLE_CMP)ck.hidden=false;}
+</script>
+<script src="../assets/music.js?v=dd4754f0" defer></script>
+<script src="../assets/fx.js?v=dd4754f0" defer></script>
+</body>
+</html>
