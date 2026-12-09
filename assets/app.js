@@ -518,13 +518,13 @@ async function fbInit(){
   try{for(const m of ["app","auth","firestore"])await loadJS(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`)}catch(e){console.warn("Firebase could not load");return}
   firebase.initializeApp(CONFIG.FIREBASE);fa=firebase.auth();fdb=firebase.firestore();
   fa.onAuthStateChanged(async u=>{
-    fuser=u;if(!u){me=null;renderAuth();return}
+    fuser=u;if(!u){me=null;renderAuth();if(retPaid){openAuth("login");$("authSub").textContent="Log in with the account you paid with to get your full access."}return}
     me={email:u.email,user_metadata:{full_name:u.displayName||(me&&me.user_metadata&&me.user_metadata.full_name)||""}};
     try{const snap=await fdb.collection("users").doc(u.uid).get(),d=snap.exists?snap.data():{};
       merge(d.sq);if(d.certName&&!st.certName)st.certName=d.certName;if(!unlocked&&d.code)await tryKey(d.code);if(d.purchase&&!getPurchase())savePurchase(d.purchase);
     }catch(e){console.warn("load",e)}
     try{localStorage.setItem("sqlquest",JSON.stringify(st))}catch(e){}
-    renderAuth();render();syncNow();
+    renderAuth();render();syncNow();checkPaid();
     if(fbJustLogged){fbJustLogged=false;toast("Logged in · progress synced")}
   });
 }
@@ -964,6 +964,29 @@ document.querySelectorAll(".pr").forEach(e=>e.textContent=CONFIG.PRICE);
 $("yr").textContent=new Date().getFullYear();
 
 /* ---------- boot ---------- */
+/* ---------- automatic unlock: Stripe -> server marks paid/{uid} -> site reads the unlock code ---------- */
+let retPaid=null,paidPolling=false;
+async function checkPaid(){
+  if(!FB||!fuser||!fdb||unlocked||paidPolling)return;
+  paidPolling=true;const tries=retPaid?20:1;
+  if(retPaid)toast("Confirming your payment…");
+  try{
+    for(let n=0;n<tries;n++){
+      let snap=null;try{snap=await fdb.collection("paid").doc(fuser.uid).get()}catch(e){}
+      if(snap&&snap.exists){
+        const k=await fdb.collection("config").doc("unlock").get();const code=k.exists&&k.data().code;
+        if(code&&await tryKey(code)){
+          const d=snap.data()||{};recordPayment(d.session||retPaid||"stripe");syncNow();
+          if(retPaid){$("okTitle").textContent="Payment confirmed!";$("okMsg").textContent="Thanks! Full access is now saved to your account ("+(me&&me.email||"")+"). It works on every device you log in on. Your access code, just in case:";afterUnlock(code)}
+          else render();
+          retPaid=null;return;
+        }
+      }
+      if(n<tries-1)await new Promise(r=>setTimeout(r,2000));
+    }
+    if(retPaid)toast("Payment received but not linked yet. Refresh in a minute, or contact us.");
+  }finally{paidPolling=false}
+}
 var boot_done=false;
 async function boot(){
   const db=fresh(),TC={customers:"var(--p1)",products:"var(--p3)",orders:"var(--ok)"},RW={};
@@ -973,6 +996,7 @@ async function boot(){
   $("tables").querySelectorAll("[data-t][role=tab]").forEach(b=>b.onclick=()=>showTable(b.dataset.t));
   const url=new URL(location.href),u=url.searchParams.get("unlock"),paid=url.searchParams.get("paid");
   let fresh_=false;
+  if(paid&&!u){retPaid=String(paid).replace(/[^A-Za-z0-9_-]/g,"").slice(0,120)||"stripe";url.searchParams.delete("paid");history.replaceState(null,"",url.pathname+(url.search||"")+url.hash);if(!FB)toast("Thanks! Log in to get your full access.")}
   if(u){url.searchParams.delete("unlock");url.searchParams.delete("paid");history.replaceState(null,"",url.pathname+(url.search||"")+url.hash);if(await tryKey(u))fresh_=true;else toast("That unlock link didn't work")}
   if(!unlocked){let c=null;try{c=localStorage.getItem("sq_code")}catch(e){}if(c)await tryKey(c)}
   if(st.cur>LV.length+4||(st.cur<LV.length&&canSee(st.cur)&&!reachable(st.cur)))st.cur=0;
