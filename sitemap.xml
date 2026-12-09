@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mysqltuttor.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-select.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-select-columns.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-where.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-and-or-not.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-order-by-limit.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-in-between-like.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-distinct-alias.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-aggregate-functions.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-group-by.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-having.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-null.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-inner-join.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-left-join.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-subqueries.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-case-when.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-insert-update-delete.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-practice-revenue.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-string-functions.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-coalesce.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-union.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-self-join.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-dates.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-top-n-per-group.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/learn/sql-data-analyst-queries.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/about.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/contact.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/terms.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mysqltuttor.com/privacy.html</loc><lastmod>2026-12-05</lastmod></url>
+</urlset>

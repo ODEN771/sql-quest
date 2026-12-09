@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Quest · Learn SQL by playing</title>
+<meta name="description" content="Learn SQL from zero in an arcade game: short briefings, real queries checked instantly in your browser, XP, boss projects and a certificate. First 3 stages free.">
+<link rel="canonical" href="https://mysqltuttor.com/">
+<meta property="og:title" content="SQL Quest · Learn SQL by playing">
+<meta property="og:description" content="An arcade game that teaches real SQL. Short briefings, real queries, instant feedback. First 3 stages free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mysqltuttor.com/">
+<meta property="og:image" content="https://mysqltuttor.com/assets/img/og.jpg">
+<meta name="theme-color" content="#08070d">
+<link rel="icon" type="image/png" href="assets/img/logo-192.png">
+<link rel="apple-touch-icon" href="assets/img/logo-192.png">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});
+(function(){var c=null;try{c=localStorage.getItem("sq_consent")}catch(e){}window.SQ_CONSENT=c;window.SQ_GOOGLE_CMP=false;
+if(c==="all")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});
+if(c==="necessary"){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&text=0123456789&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,v="hub";try{var k=localStorage.getItem("sq_skin");d.dataset.skin=/^(ultra|laser|gold)$/.test(k)?k:"ultra";var h=location.hash,seen=localStorage.getItem("sq_welcome")||localStorage.getItem("sqlquest");v=h==="#stage"&&seen?"stage":(h==="#play"||(seen&&h!=="#welcome"))?"hub":"attract"}catch(e){d.dataset.skin="ultra"}d.dataset.view=v})()</script>
+<link rel="stylesheet" href="assets/arcade.css?v=dd4754f0">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.500"/><circle cx="9" cy="12" r="2.500"/><circle cx="17" cy="18" r="2.500"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 16.900l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.500"/><path d="M12 9.800v4.400"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.500" rx="7.500" ry="3"/><path d="M4.500 5.500V12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V5.500M4.500 12v6.500c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V12"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2v.1h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7M10 17h4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m3.500 7.500 8.500-4.500 8.500 4.500v9l-8.500 4.500-8.500-4.500zM3.500 7.500 12 12l8.500-4.500M12 12v9"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9v5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 4.500 4.500 4.500 9a4.500 4.500 0 0 1-9 0c0-1.500.5-2.500 1.500-3.500.5 1.500 1 2.500 2 2.500 0-3 0-5 1-8z"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="10.500" rx="5"/><path d="M7 10.500V14M5.250 12.250h3.500M15.500 11h0M18 13.500h0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.500c0 4.300 2.900 7.500 7 9.500 4.100-2 7-5.200 7-9.500V6z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19zM14.500 6.500l3 3"/></symbol>
+</defs></svg>
+<div class="fx" aria-hidden="true"><i></i><i></i></div>
+
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#welcome" id="logoHome" aria-label="SQL Quest home"><img class="logo-mark" src="assets/img/logo.png" alt="" width="32" height="32"><span>SQL<b>QUEST</b></span></a>
+  <nav class="hdr-nav" aria-label="Main">
+    <button type="button" data-nav="hub"><svg class="ic"><use href="#i-grid"/></svg><span>Stages</span></button>
+    <button type="button" id="qmOpen"><svg class="ic"><use href="#i-bolt"/></svg><span>Quiz<i> Arcade</i></span></button>
+    <a href="learn/"><svg class="ic"><use href="#i-book"/></svg><span>Guides</span></a>
+  </nav>
+  <div class="hud">
+    <div class="combo" id="combo" hidden></div>
+    <button type="button" class="hud-xp" data-nav="hub" aria-label="Your progress"><img src="assets/img/coin.png" alt="" width="32" height="32"><b id="xp">0 XP</b><i class="ring" id="ring"></i><span id="cnt">0/0</span></button>
+    <div class="hgrp">
+      <div class="mxc"><button type="button" class="ibtn" id="mxBtn" data-mx="toggle" aria-label="Play music" aria-pressed="false"><svg class="ic"><use href="#i-music"/></svg><i class="eq"><b></b><b></b><b></b></i></button><button type="button" class="ibtn" id="mxNext" data-mx="next" aria-label="Next track" title="Next track"><svg class="pxi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v2h3v2h3v2h2V5h4v14h-4v-6h-2v2h-3v2H7v2H4z"/></svg></button></div>
+    <div class="set-wrap"><button type="button" class="ibtn" id="setBtn" aria-label="Settings" aria-expanded="false"><svg class="ic"><use href="#i-gear"/></svg></button>
+      <div class="set-pop" id="setPop" hidden>
+        <p class="set-t">Settings</p>
+        <div class="set-row"><span>Cabinet</span><div class="skins" role="group" aria-label="Colour theme"><button type="button" data-skin="ultra" title="Ultra: violet and pink" aria-label="Ultra theme"></button><button type="button" data-skin="laser" title="Laser: cyan and blue" aria-label="Laser theme"></button><button type="button" data-skin="gold" title="Gold rush: gold and orange" aria-label="Gold rush theme"></button></div></div>
+        <div class="set-row"><span>Music</span><div class="set-mx"><input type="range" id="mxVol" min="0" max="100" value="35" aria-label="Music volume"><button type="button" class="sw" id="mxSet" data-mx="toggle" aria-pressed="false" aria-label="Music on or off"><i></i></button></div></div>
+        <div class="set-row"><span>Track</span><button type="button" class="set-btn set-next" data-mx="next"><span data-mx-name>Pixel Rush</span><svg class="pxi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v2h3v2h3v2h2V5h4v14h-4v-6h-2v2h-3v2H7v2H4z"/></svg></button></div>
+        <div class="set-row"><span>Sound FX</span><button type="button" class="sw" id="sound" aria-pressed="true" aria-label="Sound effects on or off"><i></i></button></div>
+        <div class="set-row"><span>Level test</span><button type="button" class="set-btn" data-place>Find my level</button></div>
+        <div class="set-row"><span>Access code</span><button type="button" class="set-btn" data-code>Enter code</button></div>
+        <div class="set-row" id="ownerRow" hidden><span>Owner mode</span><button type="button" class="set-btn" id="ownerOff">Exit</button></div>
+        <div class="set-row"><span>Progress</span><button type="button" class="set-btn danger" id="reset">Reset</button></div>
+      </div>
+    </div>
+    </div>
+    <div class="hgrp hacct"><div id="authBox"></div><div id="probadge"></div></div>
+  </div>
+</div></header>
+
+<!-- ============ ATTRACT SCREEN ============ -->
+<main class="view v-attract" id="welcome" aria-label="Welcome">
+  <section class="hero">
+    <div class="hero-art"><img src="assets/img/hero.png" alt="" fetchpriority="high"></div>
+    <div class="sprites" aria-hidden="true"><img src="assets/img/coin.png" alt=""><img src="assets/img/coin.png" alt=""><img src="assets/img/coin.png" alt=""><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i>Insert coin · Learn SQL by playing</p>
+        <h1>Learn SQL.<br><em>Beat the game.</em></h1>
+        <p class="lead">SQL Quest is an arcade game that teaches real SQL. Read a two-minute briefing, write queries on a live database, clear the stage. From your first <code>SELECT</code> to the reports analysts ship every day.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-go btn-xl" data-start><svg class="ic"><use href="#i-play"/></svg>Press start</button>
+          <button type="button" class="btn btn-ghost btn-xl" data-start-place><svg class="ic"><use href="#i-target"/></svg>Find my level</button>
+        </div>
+        <ul class="ticks"><li><svg class="ic"><use href="#i-check"/></svg>First 3 stages free</li><li><svg class="ic"><use href="#i-check"/></svg>Nothing to install</li><li><svg class="ic"><use href="#i-check"/></svg>Works on your phone</li></ul>
+      </div>
+      <div class="crt" aria-hidden="true">
+        <div class="crt-top"><span>Stage 03</span><b>WHERE</b><em>1UP <i id="wlScore">0030</i></em></div>
+        <div class="crt-body">
+          <p class="crt-task">Show the <code>name</code> and <code>city</code> of customers older than 30.</p>
+          <div class="crt-code" id="wlCode"></div>
+          <div class="crt-res" id="wlRes"><div><span>name</span><span>city</span></div><div><span>Lucas</span><span>Paris</span></div><div><span>Omar</span><span>Casablanca</span></div><div><span>Yassine</span><span>NULL</span></div></div>
+          <div class="crt-ok" id="wlOk"><b>Round clear</b><span>+15 XP</span></div>
+        </div>
+        <div class="crt-deck"><i class="stick"></i><span class="pads"><i></i><i></i><i></i></span><em>Insert coin</em></div>
+      </div>
+    </div>
+    <div class="wrap"><dl class="scoreline">
+      <div><dt>Stages</dt><dd>24</dd></div><div><dt>Challenges</dt><dd>62</dd></div><div><dt>Boss projects</dt><dd>4</dd></div><div><dt>Certificate</dt><dd>1</dd></div>
+    </dl></div>
+    <div class="ticker" aria-hidden="true"><div><span>Insert coin</span><span>24 stages</span><span>62 challenges</span><span>4 boss projects</span><span>1 certificate</span><span>Learn SQL by playing</span><span>First 3 stages free</span><span>Press start</span><span>Insert coin</span><span>24 stages</span><span>62 challenges</span><span>4 boss projects</span><span>1 certificate</span><span>Learn SQL by playing</span><span>First 3 stages free</span><span>Press start</span></div></div>
+  </section>
+
+  <section class="sec wrap">
+    <header class="sec-h"><span class="sec-no">01</span><h2>How to play</h2><p>Three moves, repeated until SQL feels like second nature.</p></header>
+    <ol class="steps">
+      <li><b>1</b><h3>Read the briefing</h3><p>A short, plain-English lesson with an example you can edit and run on the spot.</p></li>
+      <li><b>2</b><h3>Play the rounds</h3><p>Write real SQL against a real database. Instant feedback, hints when you're stuck.</p></li>
+      <li><b>3</b><h3>Clear the stage</h3><p>Bank XP, chain combos, earn up to three stars and unlock the next stage.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec wrap">
+    <header class="sec-h"><span class="sec-no">02</span><h2>Five worlds</h2><p>From zero to data analyst, one stage at a time.</p></header>
+    <div class="wcards">
+      <article class="wcard"><img src="assets/img/w1.png" alt="" loading="lazy"><div><span>World 1 · Stages 1–7</span><h3>Boot Camp</h3><p>SELECT, filters and sorting.</p></div></article>
+      <article class="wcard"><img src="assets/img/w2.png" alt="" loading="lazy"><div><span>World 2 · Stages 8–17</span><h3>Data District</h3><p>GROUP BY, JOINs and subqueries.</p></div></article>
+      <article class="wcard"><img src="assets/img/w3.png" alt="" loading="lazy"><div><span>World 3 · Stages 18–24</span><h3>Analyst Tower</h3><p>UNION, dates and analyst reports.</p></div></article>
+      <article class="wcard"><img src="assets/img/boss.png" alt="" loading="lazy"><div><span>Boss rush</span><h3>4 real-world projects</h3><p>Business briefs you download for your portfolio.</p></div></article>
+      <article class="wcard wide"><img src="assets/img/fin.png" alt="" loading="lazy"><div><span>Finale</span><h3>Your certificate</h3><p>Your name, your level, one click to LinkedIn.</p></div></article>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <header class="sec-h"><span class="sec-no">03</span><h2>Your loadout</h2><p>Skills employers ask for, and proof that you have them.</p></header>
+    <div class="loadout">
+      <article><img src="assets/img/ico-job.png" alt="" width="84" height="84" loading="lazy"><h3>Job-ready SQL</h3><p>SELECT, JOINs, GROUP BY, subqueries, CASE and dates: the queries used in real data jobs.</p></article>
+      <article><img src="assets/img/ico-joystick.png" alt="" width="84" height="84" loading="lazy"><h3>Learn by doing</h3><p>62 hands-on challenges checked instantly. No videos, no boredom.</p></article>
+      <article><img src="assets/img/ico-target.png" alt="" width="84" height="84" loading="lazy"><h3>Start at your level</h3><p>A two-minute test finds exactly where you should begin.</p></article>
+      <article><img src="assets/img/ico-folder.png" alt="" width="84" height="84" loading="lazy"><h3>4 portfolio projects</h3><p>Real business briefs you can download as reports for your CV or GitHub.</p></article>
+      <article><img src="assets/img/ico-medal.png" alt="" width="84" height="84" loading="lazy"><h3>A certificate</h3><p>With your name and level, ready to add to LinkedIn in one click.</p></article>
+      <article><img src="assets/img/ico-bolt.png" alt="" width="84" height="84" loading="lazy"><h3>Actually fun</h3><p>XP, combos, quiz arcade and high scores. Your progress follows you on any device.</p></article>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <header class="sec-h"><span class="sec-no">04</span><h2>One coin. Whole game.</h2><p>Start free. Unlock everything once, keep it forever.</p></header>
+    <div class="pricing">
+      <article class="pcard"><h3>Free play</h3><div class="amt">$0</div><ul><li><svg class="ic"><use href="#i-check"/></svg>Stages 1–3 with every round</li><li><svg class="ic"><use href="#i-check"/></svg>Level test and quiz arcade</li><li><svg class="ic"><use href="#i-check"/></svg>All 24 SQL guides</li></ul><button type="button" class="btn btn-ghost" data-start>Start free</button></article>
+      <article class="pcard pro"><i class="bulbs"></i><img class="pcoin" src="assets/img/coin.png" alt="" width="64" height="64" loading="lazy"><h3>Full quest</h3><div class="amt"><span class="pr">$5</span><small>one-time</small></div><ul><li><svg class="ic"><use href="#i-check"/></svg>All 24 stages and 62 challenges</li><li><svg class="ic"><use href="#i-check"/></svg>4 boss projects for your portfolio</li><li><svg class="ic"><use href="#i-check"/></svg>Certificate for your CV and LinkedIn</li></ul><button type="button" class="btn btn-gold" data-buy>Unlock everything</button></article>
+    </div>
+  </section>
+
+  <section class="wrap"><div class="final"><i class="bulbs"></i><p class="eyebrow"><i></i>Player one</p><h2>Ready?</h2><p>Your first query takes less than a minute.</p><button type="button" class="btn btn-go btn-xl" data-start><svg class="ic"><use href="#i-play"/></svg>Press start</button></div></section>
+</main>
+
+<!-- ============ STAGE SELECT ============ -->
+<main class="view v-hub wrap" id="hub" aria-label="Stage select">
+  <div class="place-banner" id="placeBanner" hidden><svg class="ic"><use href="#i-target"/></svg><div><b>Already know some SQL?</b><span>Take a two-minute test and skip straight to your level.</span></div><div class="pb-btns"><button type="button" class="btn btn-go" data-place>Find my level</button><button type="button" class="ibtn" id="placeX" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+  <div id="path"></div>
+</main>
+
+<!-- ============ STAGE ============ -->
+<main class="view v-stage wrap" id="stage" aria-label="Stage">
+  <div class="ad ad-top" data-slot="top"></div>
+  <div class="stage-head" id="stageHead"></div>
+  <div class="stage-grid">
+    <div class="stage-main">
+      <nav class="rounds" id="rounds" aria-label="Rounds"></nav>
+      <article class="pane brief" id="lesson"><p>Loading the SQL engine…</p></article>
+      <div id="exs"></div>
+      <div id="clear"></div>
+      <div class="ad ad-mid" data-slot="mid"></div>
+    </div>
+    <aside class="deck" id="deck"><div class="deck-in">
+      <div class="deck-h"><h3><svg class="ic"><use href="#i-db"/></svg>Data deck</h3><button type="button" class="ibtn" id="deckX" aria-label="Close data deck"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <p>A small online shop with <b>3 tables</b>. Every query runs on a fresh copy.</p>
+      <div id="tables"></div>
+    </div></aside>
+  </div>
+  <div class="ad ad-bottom" data-slot="bottom"></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-brand"><img class="logo-mark" src="assets/img/logo.png" alt="" width="32" height="32"><p>© <span id="yr"></span> SQL Quest. Learn SQL by playing.</p></div>
+  <nav><a href="learn/">SQL guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><button type="button" class="linkbtn" data-code>I have an access code</button><button type="button" class="linkbtn" data-cookies>Cookie settings</button></nav>
+</div></footer>
+
+<!-- quiz arcade + level test -->
+<div class="qm" id="qm" hidden role="dialog" aria-modal="true" aria-label="Quiz arcade"><div class="qm-box">
+  <div class="qm-top"><span id="qmCount">Q 1/10</span><span id="qmStreak"></span><span id="qmScore">0 pts</span><button type="button" class="ibtn" id="qmClose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="qm-timer"><i id="qmTime"></i></div>
+  <div id="qmBody"></div>
+</div></div>
+<div id="qmBestSide" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="authDlg"><form class="in" id="authForm" novalidate>
+  <div id="authMain">
+  <div class="tabs" role="tablist"><button type="button" data-tab="login">Log in</button><button type="button" data-tab="signup">Sign up</button></div>
+  <h3 id="authTitle">Welcome back</h3>
+  <p id="authSub">Log in to sync your progress on every device.</p>
+  <button type="button" class="g-btn" id="gBtn" hidden><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 12.900 4 4 12.900 4 24s8.900 20 20 20 20-8.900 20-20c0-1.300-.1-2.400-.4-3.500z"/><path fill="#FF3D00" d="M6.300 14.700l6.600 4.800C14.700 15.100 19 12 24 12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35.100 26.700 36 24 36c-5.200 0-9.600-3.300-11.300-7.900l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20.500H42V20H24v8h11.300c-.8 2.300-2.200 4.200-4.100 5.600l6.200 5.200C37 38.200 44 33 44 24c0-1.300-.1-2.400-.4-3.500z"/></svg>Continue with Google</button>
+  <div class="or" id="gOr" hidden><span>or with email</span></div>
+  <label class="fld" id="nameFld"><span>Name</span><input type="text" id="aName" autocomplete="name" maxlength="60"></label>
+  <label class="fld" id="emailFld"><span>Email</span><input type="email" id="aEmail" autocomplete="email" required></label>
+  <label class="fld" id="passFld"><span>Password</span><input type="password" id="aPass" autocomplete="current-password" minlength="6"></label>
+  <div class="amsg" id="aMsg"></div>
+  <div class="row between"><button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button><div class="row"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-go" id="aGo">Log in</button></div></div>
+  </div>
+  <div id="authAcct" hidden>
+    <h3>Your account</h3>
+    <div class="acct"><div id="acName"></div><div id="acEmail"></div><div id="acSync">Progress saved to your account</div><div id="acPaid" hidden></div></div>
+    <div class="row"><button type="button" class="btn btn-ghost" id="logoutBtn">Log out</button><button type="button" class="btn btn-go" data-close>Done</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="newPassDlg"><form class="in" id="newPassForm" novalidate>
+  <h3>Choose a new password</h3>
+  <p>Enter a new password for your account.</p>
+  <label class="fld"><span>New password</span><input type="password" id="npPass" autocomplete="new-password" minlength="6"></label>
+  <div class="amsg" id="npMsg"></div>
+  <div class="row"><button class="btn btn-go" id="npGo">Save password</button></div>
+</form></dialog>
+
+<dialog id="codeDlg"><form method="dialog" class="in">
+  <h3>Enter your access code</h3>
+  <p>You got this code after paying. It unlocks the full quest on any device.</p>
+  <input id="codeIn" class="mono" autocomplete="off" spellcheck="false" placeholder="Paste your code">
+  <div class="err" id="codeErr"></div>
+  <div class="row"><button class="btn btn-ghost" value="cancel">Cancel</button><button class="btn btn-go" id="codeGo" value="default">Unlock</button></div>
+</form></dialog>
+
+<dialog id="okDlg"><form method="dialog" class="in">
+  <h3 id="okTitle">Full quest unlocked!</h3>
+  <p id="okMsg">Thanks for your support. Save this access code to unlock SQL Quest on your other devices:</p>
+  <div class="codebox" id="okCode"></div>
+  <div class="row"><button class="btn btn-ghost" type="button" id="copyCode">Copy code</button><button class="btn btn-go" value="ok">Let's go</button></div>
+</form></dialog>
+
+<div class="ck" id="ck" role="dialog" aria-label="Cookie settings" hidden>
+<b class="t">Cookies &amp; ads</b>
+<p>We use cookies to show ads that keep SQL Quest free, and your browser's storage to save your progress. You choose: accept all, or keep only what's necessary. <a href="/privacy.html">Privacy policy</a></p>
+<div class="opts" id="ckOpts" hidden>
+<label><input type="checkbox" checked disabled><span><strong>Necessary</strong>Saves your progress, settings and login on this device. Always on.</span></label>
+<label><input type="checkbox" id="ckAds"><span><strong>Advertising</strong>Lets Google show ads based on your interests. Off = ads are not personalised and ad cookies are not used.</span></label>
+</div>
+<div class="ckb"><button class="y" id="ckAll">Accept all</button><button class="n" id="ckNec">Only necessary</button><button class="s" id="ckSet">Settings</button></div>
+</div>
+<script>
+{const ck=document.getElementById("ck");
+ const choose=v=>{try{localStorage.setItem("sq_consent",v)}catch(e){}window.SQ_CONSENT=v;
+   gtag("consent","update",v==="all"?{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"}:{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+   if(v!=="all"){(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}
+   ck.hidden=true;document.dispatchEvent(new CustomEvent("sq-consent",{detail:v}))};
+ document.getElementById("ckAll").onclick=()=>choose("all");
+ document.getElementById("ckNec").onclick=()=>choose("necessary");
+ document.getElementById("ckSet").onclick=function(){const o=document.getElementById("ckOpts");if(o.hidden){o.hidden=false;this.textContent="Save choices";document.getElementById("ckAds").checked=window.SQ_CONSENT==="all"}else choose(document.getElementById("ckAds").checked?"all":"necessary")};
+ window.sqCookieSettings=()=>{ck.hidden=false;document.getElementById("ckOpts").hidden=false;document.getElementById("ckSet").textContent="Save choices";document.getElementById("ckAds").checked=window.SQ_CONSENT==="all"};
+ document.addEventListener("click",e=>{if(e.target.closest("[data-cookies]")){e.preventDefault();window.sqCookieSettings()}});
+ if(!window.SQ_CONSENT&&!window.SQ_GOOGLE_CMP)ck.hidden=false;}
+</script>
+<script src="assets/music.js?v=dd4754f0" defer></script>
+<script src="assets/fx.js?v=dd4754f0" defer></script>
+<script src="assets/app.js?v=dd4754f0" defer></script>
+</body>
+</html>
