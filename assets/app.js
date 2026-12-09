@@ -965,22 +965,20 @@ $("yr").textContent=new Date().getFullYear();
 
 /* ---------- boot ---------- */
 /* ---------- automatic unlock: Stripe -> server marks paid/{uid} -> site reads the unlock code ---------- */
+const PAY_API="https://sqlquest-pay.zaidelkarim7.workers.dev";
 let retPaid=null,paidPolling=false;
 async function checkPaid(){
-  if(!FB||!fuser||!fdb||unlocked||paidPolling)return;
+  if(!FB||!fuser||unlocked||paidPolling||/__PAY/.test(PAY_API))return;
   paidPolling=true;const tries=retPaid?20:1;
   if(retPaid)toast("Confirming your payment…");
   try{
     for(let n=0;n<tries;n++){
-      let snap=null;try{snap=await fdb.collection("paid").doc(fuser.uid).get()}catch(e){}
-      if(snap&&snap.exists){
-        const k=await fdb.collection("config").doc("unlock").get();const code=k.exists&&k.data().code;
-        if(code&&await tryKey(code)){
-          const d=snap.data()||{};recordPayment(d.session||retPaid||"stripe");syncNow();
-          if(retPaid){$("okTitle").textContent="Payment confirmed!";$("okMsg").textContent="Thanks! Full access is now saved to your account ("+(me&&me.email||"")+"). It works on every device you log in on. Your access code, just in case:";afterUnlock(code)}
-          else render();
-          retPaid=null;return;
-        }
+      let d=null;try{const tok=await fuser.getIdToken();const r=await fetch(PAY_API+"/check",{method:"POST",headers:{Authorization:"Bearer "+tok}});d=await r.json()}catch(e){}
+      if(d&&d.paid&&d.code&&await tryKey(d.code)){
+        recordPayment(d.session||retPaid||"stripe");syncNow();
+        if(retPaid){$("okTitle").textContent="Payment confirmed!";$("okMsg").textContent="Thanks! Full access is now saved to your account ("+(me&&me.email||"")+"). It works on every device you log in on. Your access code, just in case:";afterUnlock(d.code)}
+        else render();
+        retPaid=null;return;
       }
       if(n<tries-1)await new Promise(r=>setTimeout(r,2000));
     }
