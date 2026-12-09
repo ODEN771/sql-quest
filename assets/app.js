@@ -807,7 +807,7 @@ function paywall(kick,title,extra){
     <div class="perks"><div><b>${rest.length}</b>more stages</div><div><b>${qs}</b>more challenges</div><div><b>4</b>boss projects</div><div><b>1</b>certificate</div></div>
     <div class="price">${CONFIG.PRICE}<small>one-time payment</small></div>
     <div class="clear-cta"><button type="button" class="btn btn-gold btn-xl" data-buy>${ic("unlock")}Unlock the full quest</button></div>
-    <button type="button" class="linkbtn" data-code>Already paid? Enter your access code</button>${extra||""}`;
+    <span class="linkbtn">Already paid? Log in with the account you paid with.</span>${extra||""}`;
 }
 function clearBox(){
   const i=st.cur;
@@ -957,9 +957,9 @@ setSkin(document.documentElement.dataset.skin||"ultra");
 const soundLbl=()=>$("sound").setAttribute("aria-pressed",soundOn);soundLbl();
 $("sound").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("sq_sound",soundOn?"on":"off")}catch(e){}soundLbl();sfx("click")};
 function openCode(){$("setPop").hidden=true;$("codeErr").textContent="";$("codeIn").value="";$("codeDlg").showModal()}
-$("codeGo").onclick=async e=>{e.preventDefault();let v=$("codeIn").value.trim();if(/^OWNER-/i.test(v)){const hx=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v.slice(6))))].map(b=>b.toString(16).padStart(2,"0")).join("");if(hx!==OWNER_HASH){$("codeErr").textContent="That code didn't work. Check it and try again.";return}if(!unlocked){let c=null;try{c=localStorage.getItem("sq_code")}catch(_){}if(!c||!(await tryKey(c))){$("codeErr").textContent="Enter your access code first, then the owner code.";return}}setOwner(true);$("codeDlg").close();toast("Owner mode on: every stage is open");render();return}const ok=await tryKey(v);if(ok){$("codeDlg").close();afterUnlock($("codeIn").value.trim())}else $("codeErr").textContent="That code didn't work. Check it and try again."};
+$("codeGo").onclick=async e=>{e.preventDefault();let v=$("codeIn").value.trim();if(/^OWNER-/i.test(v)){const hx=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v.slice(6))))].map(b=>b.toString(16).padStart(2,"0")).join("");if(hx!==OWNER_HASH){$("codeErr").textContent="That code didn't work. Check it and try again.";return}if(!unlocked){let c=null;try{c=localStorage.getItem("sq_code")}catch(_){}if(!c||!(await tryKey(c))){$("codeErr").textContent="Log in with your paid account first, then enter the owner code.";return}}setOwner(true);$("codeDlg").close();toast("Owner mode on: every stage is open");render();return}$("codeErr").textContent="Access is unlocked automatically when you log in with the account you paid with.";return};
 $("copyCode").onclick=()=>{navigator.clipboard?.writeText($("okCode").textContent).then(()=>toast("Code copied"),()=>{})};
-function afterUnlock(code){$("okCode").textContent=code;$("okDlg").showModal();confetti();render()}
+function afterUnlock(code){$("okCode").textContent="";$("okCode").hidden=true;$("copyCode").hidden=true;$("okDlg").showModal();confetti();render()}
 document.querySelectorAll(".pr").forEach(e=>e.textContent=CONFIG.PRICE);
 $("yr").textContent=new Date().getFullYear();
 
@@ -976,7 +976,7 @@ async function checkPaid(){
       let d=null;try{const tok=await fuser.getIdToken();const r=await fetch(PAY_API+"/check",{method:"POST",headers:{Authorization:"Bearer "+tok}});d=await r.json()}catch(e){}
       if(d&&d.paid&&d.code&&await tryKey(d.code)){
         recordPayment(d.session||retPaid||"stripe");syncNow();
-        if(retPaid){$("okTitle").textContent="Payment confirmed!";$("okMsg").textContent="Thanks! Full access is now saved to your account ("+(me&&me.email||"")+"). It works on every device you log in on. Your access code, just in case:";afterUnlock(d.code)}
+        if(retPaid){$("okTitle").textContent="Payment confirmed!";$("okMsg").textContent="Thanks! Full access is now saved to your account ("+(me&&me.email||"")+"). It works on every device you log in on.";afterUnlock(d.code)}
         else render();
         retPaid=null;return;
       }
@@ -995,7 +995,7 @@ async function boot(){
   const url=new URL(location.href),u=url.searchParams.get("unlock"),paid=url.searchParams.get("paid");
   let fresh_=false;
   if(paid&&!u){retPaid=String(paid).replace(/[^A-Za-z0-9_-]/g,"").slice(0,120)||"stripe";url.searchParams.delete("paid");history.replaceState(null,"",url.pathname+(url.search||"")+url.hash);if(!FB)toast("Thanks! Log in to get your full access.")}
-  if(u){url.searchParams.delete("unlock");url.searchParams.delete("paid");history.replaceState(null,"",url.pathname+(url.search||"")+url.hash);if(await tryKey(u))fresh_=true;else toast("That unlock link didn't work")}
+  if(u){url.searchParams.delete("unlock");url.searchParams.delete("paid");history.replaceState(null,"",url.pathname+(url.search||"")+url.hash);toast("Log in with the account you paid with to get full access.")}
   if(!unlocked){let c=null;try{c=localStorage.getItem("sq_code")}catch(e){}if(c)await tryKey(c)}
   if(st.cur>LV.length+4||(st.cur<LV.length&&canSee(st.cur)&&!reachable(st.cur)))st.cur=0;
   stats();renderAuth();show(view,false);ads();
